@@ -1,0 +1,18 @@
+name: SV Lint
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run custom Verilator lint action
+        uses: Gokul887-afk/sv-verilator-lint-action@v1
+        with:
+          files: "test.sv"
+          severity: warning
